@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: free_lidar
+Description: Description of free_lidar
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib -lfree_lidar_driver
+Requires: roscpp std_msgs

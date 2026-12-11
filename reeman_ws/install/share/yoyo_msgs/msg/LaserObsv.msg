@@ -1,0 +1,4 @@
+float32 front_min
+float32 back_min
+float32 left_min
+float32 right_min

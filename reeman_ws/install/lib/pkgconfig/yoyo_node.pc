@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_node
+Description: Description of yoyo_node
+Version: 0.0.6
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lyoyo_ros -lyoyo_nodelet
+Requires: rospy roscpp nodelet pluginlib tf angles geometry_msgs sensor_msgs nav_msgs std_msgs driver_msgs yoyo_driver yoyo_safety_controller ecl_exceptions ecl_sigslots ecl_streams ecl_threads

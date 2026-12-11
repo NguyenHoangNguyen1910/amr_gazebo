@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<robot name="yoyo_sandbox" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Include exact robot geometry & TF frames from yoyo_description (default: robot18) -->
+  <xacro:include filename="$(find yoyo_description)/urdf/$(env YOYO_MODEL).xacro" />
+  <xacro:robot/>
+  <xacro:arg name="sensor_config" default="$(find sandbox_sim)/config/gazebo.yaml"/>
+  <xacro:property name="sensor" value="${xacro.load_yaml('$(arg sensor_config)')}"/>
+
+  <!-- Exact camera_link TF measured from real robot reeman_ref.bag: base_link -> camera_link [0.25, 0.0, 0.16] -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.25 0.0 0.16" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.03 0.09 0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <!-- Gazebo friction & material properties -->
+  <gazebo reference="wheel_left_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="wheel_right_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="caster_front_link">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="caster_back_link">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <!-- 1. Differential Drive Plugin: replaces yoyo_node/YoYoNodelet (/dev/ttyS0) -->
+  <!-- Calibrated to reeman_ref.bag: 20 Hz /mobile/odom & /joint_states, publishOdomTF=false (EKF owns TF) -->
+  <gazebo>
+    <plugin name="yoyo_diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
+      <updateRate>${sensor.drive.rate}</updateRate>
+      <leftJoint>wheel_left_joint</leftJoint>
+      <rightJoint>wheel_right_joint</rightJoint>
+      <wheelSeparation>${sensor.drive.wheel_separation}</wheelSeparation>
+      <wheelDiameter>${sensor.drive.wheel_diameter}</wheelDiameter>
+      <wheelAcceleration>1.5</wheelAcceleration>
+      <wheelTorque>20</wheelTorque>
+      <commandTopic>${sensor.drive.command_topic}</commandTopic>
+      <odometryTopic>${sensor.drive.odom_topic}</odometryTopic>
+      <odometryFrame>${sensor.drive.odom_frame}</odometryFrame>
+      <robotBaseFrame>${sensor.drive.base_frame}</robotBaseFrame>
+      <odometrySource>1</odometrySource>
+      <publishWheelTF>false</publishWheelTF>
+      <publishOdomTF>false</publishOdomTF>
+      <publishWheelJointState>true</publishWheelJointState>
+      <legacyMode>false</legacyMode>
+    </plugin>
+  </gazebo>
+
+  <!-- 2. 2D LiDAR Plugin: replaces hins_he_driver (192.168.11.88:8080) -->
+  <!-- Calibrated to reeman_ref.bag: 15 Hz, [-2.79253, +2.79253] rad (320 deg), 0.05..50.0 m, laser_link -->
+  <gazebo reference="${sensor.lidar.frame}">
+    <sensor type="ray" name="hins_he_sandbox_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>${sensor.lidar.rate}</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>${sensor.lidar.samples}</samples>
+            <resolution>1</resolution>
+            <min_angle>${sensor.lidar.angle_min}</min_angle>
+            <max_angle>${sensor.lidar.angle_max}</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>${sensor.lidar.range_min}</min>
+          <max>${sensor.lidar.range_max}</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>${sensor.lidar.noise_std}</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_hins_he_lidar" filename="libgazebo_ros_laser.so">
+        <topicName>${sensor.lidar.topic}</topicName>
+        <frameName>${sensor.lidar.frame}</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- 3. 3D-Camera-to-LaserScan Plugin: feeds /camera/scan required by move_base camera_layer -->
+  <gazebo reference="${sensor.camera.frame}">
+    <sensor type="ray" name="camera_sandbox_scan">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>${sensor.camera.rate}</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>${sensor.camera.samples}</samples>
+            <resolution>1</resolution>
+            <min_angle>${sensor.camera.angle_min}</min_angle>
+            <max_angle>${sensor.camera.angle_max}</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>${sensor.camera.range_min}</min>
+          <max>${sensor.camera.range_max}</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_camera_scan" filename="libgazebo_ros_laser.so">
+        <topicName>${sensor.camera.topic}</topicName>
+        <frameName>${sensor.camera.frame}</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- 4. IMU Plugin: replaces jy901_imu (/dev/ttyS4) -->
+  <!-- Calibrated to reeman_ref.bag: 100 Hz, frame_id=base_link (matches real jy901_imu) -->
+  <gazebo reference="${sensor.imu.frame}">
+    <gravity>true</gravity>
+    <sensor name="jy901_sandbox_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>${sensor.imu.rate}</update_rate>
+      <visualize>false</visualize>
+      <topic>${sensor.imu.topic}</topic>
+      <plugin filename="libgazebo_ros_imu_sensor.so" name="gazebo_ros_jy901_imu">
+        <topicName>${sensor.imu.topic}</topicName>
+        <bodyName>${sensor.imu.frame}</bodyName>
+        <updateRateHZ>${sensor.imu.rate}</updateRateHZ>
+        <gaussianNoise>${sensor.imu.noise_std}</gaussianNoise>
+        <xyzOffset>0 0 0</xyzOffset>
+        <rpyOffset>0 0 0</rpyOffset>
+        <frameName>${sensor.imu.frame}</frameName>
+        <initialOrientationAsReference>false</initialOrientationAsReference>
+      </plugin>
+      <pose>0 0 0 0 0 0</pose>
+    </sensor>
+  </gazebo>
+
+</robot>

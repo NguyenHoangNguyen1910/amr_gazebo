@@ -1,0 +1,8 @@
+string manufacturer
+uint16 nominal_voltage
+int16 temperature
+uint16 cycle_times
+uint16 rated_capacity
+uint16 full_capacity
+uint16 capacity
+uint8 battery_health

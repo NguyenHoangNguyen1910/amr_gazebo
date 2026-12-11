@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<launch> 
+  <node pkg="hins_le_driver" type="hins_le_driver" name="hins_le_driver" output="screen" >
+    <param name="laser_ip" type="string" value="192.168.11.88"/>
+    <param name="port" type="int" value="8080"/>
+    <param name="topic_name" type="string" value="scan"/>
+    <param name="frame_name" type="string" value="laser_link"/>
+    <param name="y_direction" type="bool" value="false"/>      <!-- 是否设置雷达的正前方为y轴正方向 false为x轴正方向-->
+    <!-- <param name="use_udp" type="bool" value="true"/> -->
+
+    <!--雷达扫描参数-->
+    <param name="change_param" type="bool" value="false"/>      <!-- 是否改变参数 -->
+    <param name="measure_frequency_kHz" type="string" value="200"/>
+    <param name="spin_frequency_Hz" type="string" value="30"/>
+    <param name="sampling_size_per_position" type="string" value="2"/>
+    <param name="noise_filter_level" type="string" value="0"/>
+    
+    <!--防拖尾过滤参数-->
+    <param name="shadows_filter_level" type="int" value="1"/>
+    
+    <param name="shadows_filter_max_angle" value="175"/>
+    <param name="shadows_filter_min_angle" value="5"/>
+    <param name="shadows_filter_traverse_step" type="int" value="1"/>
+    <param name="shadows_filter_window" type="int" value="3"/>
+    
+    <!--开始/结束角度 (角度值)  将开始角度～结束角度的值设为无效值(start_angle < end_angle)-->                                         
+    <param name="start_angle" value="1.0"/>
+    <param name="end_angle" value="0.0"/>
+
+    <!--避障服务名-->
+    <param name="block_enable" type="bool" value="false"/>   <!--true为开启避障功能  false为关闭避障功能-->
+    <param name="service_name" type="string" value="hins_le_area_data"/>
+  </node>
+
+</launch>
+
+

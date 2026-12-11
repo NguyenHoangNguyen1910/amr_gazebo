@@ -1,0 +1,7 @@
+<launch>
+  
+   <node name="socket_server" pkg="socket_demo" type="server_socket.py" />   
+   <node name="socket_client" pkg="socket_demo" type="client_socket.py" /> 
+   <node name="esp_client" pkg="socket_demo" type="client_esp.py" /> 
+  <!-- <node name="get_pos_socket" pkg="socket_demo" type="robot_socket.py" output="screen" /> --> 
+</launch>

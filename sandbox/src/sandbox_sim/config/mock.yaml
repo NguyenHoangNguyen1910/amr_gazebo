@@ -1,0 +1,44 @@
+init_x: 0.0
+init_y: 0.0
+init_yaw: 0.0
+map_yaml: ""
+odom_rate: 20.0
+imu_rate: 100.0
+scan_rate: 15.0
+cam_rate: 10.0
+cmd_timeout: 0.6
+wheel_radius: 0.0705
+wheel_separation: 0.242
+scan_samples: 720
+scan_noise_std: 0.0
+imu_yaw_noise_std: 0.0
+imu_wz_noise_std: 0.0
+imu_wz_bias: 0.0
+gravity_z: 0.0
+topics:
+  velocity: /mobile_base/commands/velocity
+  odom: /mobile/odom
+  imu: /imu
+  scan: /scan
+  camera: /camera/scan
+  joints: /joint_states
+frames:
+  odom: odom
+  base: base_footprint
+  imu: base_link
+  scan: laser_link
+  camera: camera_link
+joints: [wheel_left_joint, wheel_right_joint]
+laser:
+  offset_x: 0.22
+  angle_min: -2.7925268
+  angle_max: 2.7925268
+  range_min: 0.05
+  range_max: 50.0
+camera:
+  offset_x: 0.25
+  angle_min: -0.5235988
+  angle_max: 0.5235988
+  samples: 90
+  range_min: 0.15
+  range_max: 3.0

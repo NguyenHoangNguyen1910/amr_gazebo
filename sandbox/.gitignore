@@ -1,0 +1,6 @@
+/.sandbox-build/
+/.state/
+__pycache__/
+*.py[cod]
+*.bag.active
+*.log

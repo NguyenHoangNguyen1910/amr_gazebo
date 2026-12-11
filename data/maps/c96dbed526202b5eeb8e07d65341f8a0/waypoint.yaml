@@ -1,0 +1,25 @@
+waypoints:
+- name: B
+  type: delivery
+  pose:
+    x: -0.12
+    "y": 0.37
+    theta: 0.34
+- name: C
+  type: delivery
+  pose:
+    x: 0.79
+    "y": -0.3
+    theta: -0.14
+- name: D
+  type: normal
+  pose:
+    x: -1.03
+    "y": 0.51
+    theta: -0.19198621771937624
+- name: charging_pile
+  type: charge
+  pose:
+    x: -1.78
+    "y": -0.45
+    theta: 1.2915436464758039

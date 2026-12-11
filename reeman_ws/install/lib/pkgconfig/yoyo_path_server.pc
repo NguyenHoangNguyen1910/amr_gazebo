@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_path_server
+Description: Description of yoyo_path_server
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs geometry_msgs nav_msgs map_msgs visualization_msgs yoyo_msgs tf

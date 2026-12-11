@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: zyw_ros_imu
+Description: Description of zyw_ros_imu
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: 

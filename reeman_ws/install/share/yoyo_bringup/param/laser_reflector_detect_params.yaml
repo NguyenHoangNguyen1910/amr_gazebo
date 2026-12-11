@@ -1,0 +1,54 @@
+min_reflector_intensity : 10000 # 反光柱反射强度
+min_reflector_sample_count : 5 #构成反光柱的点数
+reflector_radius : 0.075 #反光柱半径
+kLandmarkMarkerScale : 0.2 #rviz显示比例
+lidar_frame : "laser_link" # 激光的frame_id
+map_frame : "map" #地图的frame_id
+match_distance_accepted : 1 #检测反光柱是否是同一个的允许误差
+reflector_range_min: 0.3
+reflector_range_max: 6
+#angle_error_scale : 15 #角度误差
+#distance_error_scale : 15 #距离误差
+#reflector_combined_length : 0.9 #反光柱组合的使用方法
+
+
+
+
+#3-three reflector layout
+#  $ represent the position of reflector
+
+# requirement : the value of long side of a right angle is even number, like 2,4,6,8...2n
+
+# for example
+
+#    $
+#    *    
+#    * 1m
+#    *      
+#    $ * * * * * * * * $
+#             2m
+
+#    $
+#    *    
+#    * 2m
+#    *      
+#    $ * * * * * * * * $
+#             4m
+
+#    $
+#    *    
+#    * 2m      
+#    *
+#    $ * * * * * * * * * * * * * * * * $
+#                     8m
+
+#    $
+#    *    
+#    *       
+#    *
+#    * 4m
+#    *
+#    *
+#    *
+#    $ * * * * * * * * * * * * * * * * $
+#                     8m

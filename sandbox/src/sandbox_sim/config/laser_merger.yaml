@@ -1,0 +1,10 @@
+destination_frame: base_link
+cloud_destination_topic: /merger_cloud
+scan_destination_topic: /merger_scan
+laserscan_topics: /scan
+angle_min: -3.14
+angle_max: 3.14
+angle_increment: 0.003
+scan_time: 0.1
+range_min: 0.1
+range_max: 30.0

@@ -1,0 +1,10 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="laser" default="$(env LASER_MODEL)" doc="model type [ltme_1, ltme_2, lti1, lakibeam]"/>
+  <node pkg="laser_land_mark" type="laser_land_mark" name="laser_land_mark" output="screen">
+    <rosparam file="$(find yoyo_bringup)/param/laser_reflector_detect_params.yaml" command="load" />
+    <param name="model"    value="$(arg model)"/>
+    <param name="laser"    value="$(arg laser)"/>
+  </node>
+
+</launch>

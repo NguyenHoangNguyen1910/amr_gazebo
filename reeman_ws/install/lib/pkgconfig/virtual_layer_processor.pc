@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: virtual_layer_processor
+Description: Description of virtual_layer_processor
+Version: 0.0.1
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lvirtual_layer_processor
+Requires: roscpp std_msgs nav_msgs yoyo_msgs tf

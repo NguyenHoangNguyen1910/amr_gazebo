@@ -1,0 +1,3 @@
+<launch>
+  <node name="yoyo_webapp" pkg="yoyo_webapp" type="web_app" output="screen" />
+</launch>

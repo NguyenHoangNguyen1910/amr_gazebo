@@ -1,0 +1,11 @@
+<launch>
+  <node pkg="sandbox_sim" type="sensor_replay_node.py" name="sandbox_sensor_replay" output="screen">
+    <param name="init_x" value="$(arg x)"/>
+    <param name="init_y" value="$(arg y)"/>
+    <param name="init_yaw" value="$(arg yaw)"/>
+    <param name="map_yaml" value="$(arg mock_map_yaml)"/>
+    <param if="$(eval arg('mock_scan_noise_std') != '')" name="scan_noise_std" value="$(arg mock_scan_noise_std)"/>
+    <param if="$(eval arg('mock_imu_wz_noise_std') != '')" name="imu_wz_noise_std" value="$(arg mock_imu_wz_noise_std)"/>
+    <param if="$(eval arg('mock_imu_wz_bias') != '')" name="imu_wz_bias" value="$(arg mock_imu_wz_bias)"/>
+  </node>
+</launch>

@@ -1,0 +1,32 @@
+drive:
+  rate: 20
+  wheel_separation: 0.242
+  wheel_diameter: 0.141
+  command_topic: /mobile_base/commands/velocity
+  odom_topic: /mobile/odom
+  odom_frame: odom
+  base_frame: base_footprint
+lidar:
+  topic: /scan
+  frame: laser_link
+  rate: 15
+  samples: 720
+  angle_min: -2.7925268
+  angle_max: 2.7925268
+  range_min: 0.05
+  range_max: 50.0
+  noise_std: 0.01
+camera:
+  topic: /camera/scan
+  frame: camera_link
+  rate: 10
+  samples: 120
+  angle_min: -0.5235988
+  angle_max: 0.5235988
+  range_min: 0.15
+  range_max: 3.0
+imu:
+  topic: /imu
+  frame: base_link
+  rate: 100.0
+  noise_std: 0.001

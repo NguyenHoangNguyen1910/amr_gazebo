@@ -1,0 +1,51 @@
+<launch>
+  <!-- Drop-in Sandbox Bringup replacing hardware drivers in yoyo_robot.launch -->
+  <arg name="amr_root" default="$(eval optenv('AMR_ROOT', dirname() + '/../../../..'))" doc="Root of the AMR project"/>
+  <arg name="model" default="$(optenv YOYO_MODEL robot18)"/>
+  <arg name="laser" default="$(optenv LASER_MODEL hins_he)"/>
+  <arg name="slam" default="robot_2d" doc="SLAM launch profile [robot_2d, robot_2d_imu, robot_2d_double]"/>
+  <arg name="map_file" default="$(arg amr_root)/data/maps/default.yaml"/>
+
+  <arg name="mode" default="gazebo" doc="Sandbox sensor source [gazebo, mock, bag]"/>
+  <arg name="bag_file" default="" doc="Path to .bag file (required when mode:=bag)"/>
+  <arg name="bag_rate" default="from-config"/>
+  <arg name="bag_loop" default="from-config"/>
+  <arg name="bag_topics" default="from-config"/>
+  <arg name="bag_tf_allow_frames" default="from-config"/>
+  <arg name="mock_map_yaml" default=""/>
+  <arg name="mock_imu_wz_bias" default=""/>
+  <arg name="mock_imu_wz_noise_std" default=""/>
+  <arg name="mock_scan_noise_std" default=""/>
+  <arg name="gui" default="true"/>
+  <arg name="enable_ekf" default="true"/>
+  <arg name="enable_slam" default="true"/>
+  <arg name="enable_nav" default="true"/>
+
+  <!-- 1. SANDBOX SENSORS & BASE (replaces hins_he_driver, jy901_imu, yoyo_node, 3DCam, secondary_serial) -->
+  <include file="$(find sandbox_sim)/launch/sensors.launch">
+    <arg name="mode" value="$(arg mode)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="bag_file" value="$(arg bag_file)"/>
+    <arg name="bag_rate" value="$(arg bag_rate)"/>
+    <arg name="bag_loop" value="$(arg bag_loop)"/>
+    <arg name="bag_topics" value="$(arg bag_topics)"/>
+    <arg name="bag_tf_allow_frames" value="$(arg bag_tf_allow_frames)"/>
+    <arg name="mock_map_yaml" value="$(arg mock_map_yaml)"/>
+    <arg name="mock_imu_wz_bias" value="$(arg mock_imu_wz_bias)"/>
+    <arg name="mock_imu_wz_noise_std" value="$(arg mock_imu_wz_noise_std)"/>
+    <arg name="mock_scan_noise_std" value="$(arg mock_scan_noise_std)"/>
+  </include>
+
+  <arg name="param_file" default="$(eval '$(find yoyo_bringup)/param/ekf_pose.yaml' if slam == 'robot_2d_imu' else '$(find yoyo_bringup)/param/ekf_odom.yaml')" />
+  <include file="$(find sandbox_sim)/launch/core.launch">
+    <arg name="enable_ekf" value="$(arg enable_ekf)"/>
+    <arg name="enable_slam" value="$(arg enable_slam)"/>
+    <arg name="enable_nav" value="$(arg enable_nav)"/>
+    <arg name="slam" value="$(arg slam)"/>
+    <arg name="laser" value="$(arg laser)"/>
+    <arg name="model" value="$(arg model)"/>
+    <arg name="map_file" value="$(arg map_file)"/>
+    <arg name="param_file" value="$(arg param_file)"/>
+  </include>
+
+</launch>

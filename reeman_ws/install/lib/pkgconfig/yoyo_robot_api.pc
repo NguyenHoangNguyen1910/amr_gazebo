@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_robot_api
+Description: Description of yoyo_robot_api
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs move_base_msgs actionlib yocs_math_toolkit cartographer_ros_msgs actionlib_msgs yocs_msgs tf geometry_msgs driver_msgs visualization_msgs nav_msgs sensor_msgs pcl_conversions pcl_ros yoyo_msgs dynamic_reconfigure

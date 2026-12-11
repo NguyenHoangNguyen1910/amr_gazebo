@@ -1,0 +1,11 @@
+uint16 status
+uint16 current_l
+uint16 current_r
+uint16 temp_l
+uint16 temp_r
+uint16 drive_templ
+uint16 drive_tempr
+uint16 error_l
+uint16 error_r
+string version
+string model

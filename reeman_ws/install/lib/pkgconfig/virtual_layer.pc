@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: virtual_layer
+Description: Description of virtual_layer
+Version: 0.0.1
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lVirtualLayer
+Requires: costmap_2d dynamic_reconfigure yoyo_msgs tf

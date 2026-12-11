@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: reeman_pcl_filter
+Description: Description of reeman_pcl_filter
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: pcl_conversions pcl_ros roscpp rospy sensor_msgs message_filters

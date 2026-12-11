@@ -1,0 +1,35 @@
+device_port: /dev/ttyS0
+device_baud: 115200
+bias: 0.384 # 6.5大狗底盘 0.372
+wheel_radius: 0.0705
+encoder_turns: 4096
+tick_to_rad: 0.00153398076171875
+
+# published joint states
+wheel_left_joint_name: wheel_left_joint
+wheel_right_joint_name: wheel_right_joint
+
+# If a new command isn't received within this many seconds, the base is stopped (double, default: 0.6)
+cmd_vel_timeout: 0.6
+acceleration_limiter: false
+
+# Causes node to publish TF for odom_frame to base_frame. Disable only if you plan to use robot_pose_ekf
+# (see use_imu_heading description) (bool, default: true)
+publish_tf: false
+
+# Use imu readings for heading instead of encoders. That's the normal operation mode for Kobuki, as its
+# gyro is very reliable. Disable only if you want to fuse encoders and imu readings in a more sophisticated
+# way, for example filtering and fussing with robot_pose_ekf (bool, default: true)
+use_imu_heading: false
+
+# Name of the odometry TF frame (string, default: odom)
+odom_frame: odom
+
+# Name of the base TF frame  (string, default: base_footprint)
+base_frame: base_footprint
+
+odom_topic: /mobile/odom
+
+vel_topic: /cmd_vel
+
+robot_type: robot5

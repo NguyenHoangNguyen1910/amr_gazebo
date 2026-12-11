@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_driver
+Description: Description of yoyo_driver
+Version: 0.0.12
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lyoyo_driver
+Requires: ecl_command_line ecl_console ecl_converters ecl_devices ecl_geometry ecl_mobile_robot ecl_sigslots ecl_time

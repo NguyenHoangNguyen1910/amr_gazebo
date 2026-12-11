@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: ltme_node
+Description: Description of ltme_node
+Version: 2.2.4
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: message_runtime std_msgs

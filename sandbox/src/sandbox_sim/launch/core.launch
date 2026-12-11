@@ -1,0 +1,62 @@
+<launch>
+  <arg name="enable_ekf"/>
+  <arg name="enable_slam"/>
+  <arg name="enable_nav"/>
+  <arg name="slam"/>
+  <arg name="laser"/>
+  <arg name="model"/>
+  <arg name="map_file"/>
+  <arg name="param_file"/>
+
+  <!-- 2. NODELET MANAGER + EKF + CMD_VEL MUX + SAFETY CONTROLLER -->
+
+  <node pkg="nodelet" type="nodelet" name="mobile_base_nodelet_manager" args="manager" output="screen"/>
+
+  <!-- EKF Localization (fuses /mobile/odom + /imu -> publishes /odom and TF odom->base_footprint) -->
+  <node if="$(arg enable_ekf)" pkg="robot_localization" type="ekf_localization_node" name="ekf_se_odom" clear_params="true" output="screen">
+    <rosparam command="load" file="$(arg param_file)" />
+    <remap from="odometry/filtered" to="odom"/>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" name="yoyo_safety_controller" args="load yoyo_safety_controller/SafetyControllerNodelet mobile_base_nodelet_manager">
+    <remap from="yoyo_safety_controller/cmd_vel" to="input/safety_controller"/>
+    <remap from="yoyo_safety_controller/events/bumper" to="mobile_base/events/bumper"/>
+    <remap from="yoyo_safety_controller/events/cliff" to="mobile_base/events/cliff"/>
+    <remap from="yoyo_safety_controller/events/pc_cliff" to="robot_api/events/pc_cliff"/>
+    <remap from="yoyo_safety_controller/force_stop" to="mobile_base/commands/force_stop"/>
+    <param name="time_to_extend_bump_cliff_events" value="0.5"/>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" name="yoyo_cmd_vel_mux" args="load yocs_cmd_vel_mux/CmdVelMuxNodelet mobile_base_nodelet_manager">
+    <param name="yaml_cfg_file" value="$(find yoyo_bringup)/param/driver_vel_mux.yaml"/>
+    <remap from="yoyo_cmd_vel_mux/web_cmd_vel" to="input/webapp"/>
+    <remap from="yoyo_cmd_vel_mux/joy_cmd_vel" to="input/joystick"/>
+    <remap from="yoyo_cmd_vel_mux/rem_cmd_vel" to="input/agv_control"/>
+    <remap from="yoyo_cmd_vel_mux/safety_controller" to="input/safety_controller"/>
+    <remap from="yoyo_cmd_vel_mux/auto_docking" to="input/auto_docking"/>
+    <remap from="yoyo_cmd_vel_mux/nav_cmd_vel" to="cmd_vel"/>
+    <remap from="yoyo_cmd_vel_mux/key_cmd_vel" to="input/key_cmd_vel"/>
+    <remap from="yoyo_cmd_vel_mux/output_cmd_vel" to="mobile_base/commands/velocity"/>
+  </node>
+
+  <!-- 3. LOCALIZATION & ESTIMATION (Cartographer SLAM) -->
+  <group if="$(arg enable_slam)">
+    <include file="$(find cartographer_ros)/launch/$(arg slam).launch">
+      <arg name="laser" value="$(arg laser)" />
+    </include>
+  </group>
+
+  <!-- 4. NAVIGATION STACK -->
+  <group if="$(arg enable_nav)">
+    <node pkg="map_server" name="map_server" type="map_server" args="&quot;$(arg map_file)&quot;"/>
+
+    <node pkg="virtual_layer_processor" type="virtual_layer_processor_node" respawn="false" name="virtual_layer_processor_node" output="screen">
+      <rosparam file="$(find virtual_layer_processor)/cfg/virtual_layer_processor.yaml" />
+    </node>
+
+    <include file="$(find yoyo_bringup)/launch/includes/move_base.launch">
+      <arg name="model" value="$(arg model)" />
+    </include>
+  </group>
+
+</launch>

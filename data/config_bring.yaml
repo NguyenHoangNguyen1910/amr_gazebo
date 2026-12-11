@@ -1,0 +1,6 @@
+agv_model: 0
+d3_model: max
+imu_model: wit901_1
+laser_model: hins_he
+socket_model: none
+yoyo_model: robot18

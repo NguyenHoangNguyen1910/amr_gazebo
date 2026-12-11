@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+
+AMR_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+if [[ ! -x /usr/bin/bwrap ]]; then
+    echo "webServer requires bubblewrap (/usr/bin/bwrap)." >&2
+    exit 1
+fi
+
+exec /usr/bin/bwrap --bind / / --dev-bind /dev /dev --bind "$AMR_ROOT" /home/reeman \
+    --setenv HOME /home/reeman --unsetenv BASH_ENV --chdir /home/reeman/html \
+    -- /home/reeman/html/webServer.bin "$@"

@@ -1,0 +1,6 @@
+<launch> 
+	<node name="pcl_filter" pkg="reeman_pcl_filter" type="pcl_filter" output="screen">
+		<param name="height" value="-0.3"/>
+		<param name="width" value="0.3"/>
+    </node>
+</launch>

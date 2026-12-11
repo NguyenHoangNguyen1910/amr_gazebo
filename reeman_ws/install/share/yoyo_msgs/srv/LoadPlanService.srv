@@ -1,0 +1,11 @@
+uint8 cmd
+string name
+uint8 CLEAR=0
+uint8 LOAD=1
+uint8 SETS=2
+---
+uint8 RESULT_SUCCESS=0
+uint8 RESULT_FAIL=1
+int8 result
+string type
+geometry_msgs/Pose pose

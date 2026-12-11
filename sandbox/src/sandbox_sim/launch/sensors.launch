@@ -1,0 +1,52 @@
+<launch>
+  <!-- mode: 'gazebo' (Gazebo 11 physics), 'mock' (Python 2D sim), or 'bag' (general monotonic rosbag replay) -->
+  <arg name="mode" default="gazebo" doc="Sandbox sensor source [gazebo, mock, bag]"/>
+  <arg name="gui" default="true" doc="Launch Gazebo GUI client"/>
+  <arg name="world" default="$(find sandbox_sim)/worlds/sandbox_room.world"/>
+
+  <!-- Bag Mode args: NO hard-coded personal machine path; caller MUST pass bag_file:=/path/to/file.bag -->
+  <arg name="bag_file" default="" doc="Absolute path to .bag file (required when mode:=bag)"/>
+  <arg name="bag_rate" default="from-config" doc="Playback rate multiplier for rosbag"/>
+  <arg name="bag_loop" default="from-config" doc="Loop rosbag playback monotonically"/>
+  <arg name="bag_topics" default="from-config"
+       doc="Comma-separated list of topics to replay (any ROS message type supported dynamically)"/>
+  <arg name="bag_tf_allow_frames" default="from-config"
+       doc="Optional comma-separated child_frame_id allow-list when replaying /tf (prevents TF publisher collision)"/>
+
+  <!-- Mock Mode args -->
+  <arg name="mock_map_yaml" default="" doc="Optional path to map YAML/PGM for realistic raycasting in mock mode"/>
+  <arg name="mock_scan_noise_std" default="" doc="Gaussian range noise std (m) in mock mode"/>
+  <arg name="mock_imu_wz_noise_std" default="" doc="Gaussian gyro z noise std (rad/s) in mock mode"/>
+  <arg name="mock_imu_wz_bias" default="" doc="Constant gyro z bias (rad/s) in mock mode"/>
+
+  <!-- Initial robot pose for gazebo/mock modes -->
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+
+  <!-- Load URDF with Gazebo sensor plugins (diff_drive, LiDAR /scan, camera /camera/scan, IMU /imu) -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro '$(find sandbox_sim)/urdf/robot18_gazebo.urdf.xacro'" />
+
+  <!-- Robot state publisher (publishes /tf_static and wheel /tf from /joint_states) -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen"/>
+
+  <param name="/use_sim_time" value="true"/>
+  <include file="$(find sandbox_sim)/launch/sources/gazebo.launch"
+           if="$(eval arg('mode') == 'gazebo')" pass_all_args="true"/>
+  <include file="$(find sandbox_sim)/launch/sources/mock.launch"
+           if="$(eval arg('mode') == 'mock')" pass_all_args="true"/>
+  <include file="$(find sandbox_sim)/launch/sources/bag.launch"
+           if="$(eval arg('mode') == 'bag')" pass_all_args="true"/>
+
+  <!-- Original laser processing chain (from hins_he.launch): /scan -> /merger_scan -> /scan2 -->
+  <node pkg="ira_laser_tools" name="laserscan_multi_merger" type="laserscan_multi_merger" output="screen">
+    <rosparam command="load" file="$(find sandbox_sim)/config/laser_merger.yaml"/>
+  </node>
+
+  <node pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen" name="front_laser_filter">
+    <remap from="scan" to="merger_scan"/>
+    <remap from="scan_filtered" to="scan2"/>
+    <rosparam command="load" file="$(find yoyo_bringup)/param/laser_filter.yaml"/>
+  </node>
+</launch>

@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: secondary_serial_manager
+Description: Description of secondary_serial_manager
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lsecondary_serial_manager
+Requires: roscpp nodelet pluginlib std_msgs geometry_msgs driver_msgs yocs_controllers ecl_build ecl_console ecl_mobile_robot ecl_converters ecl_devices ecl_geometry ecl_sigslots ecl_time ecl_command_line

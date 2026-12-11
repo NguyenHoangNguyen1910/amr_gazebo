@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_description
+Description: Description of yoyo_description
+Version: 0.7.6
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: urdf xacro

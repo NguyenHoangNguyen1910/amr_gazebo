@@ -1,0 +1,10 @@
+<launch>
+  <param name="gazebo/enable_ros_network" value="true"/>
+  <node name="gazebo" pkg="sandbox_sim" type="run_gzserver.sh" respawn="false" output="screen"
+        args="-e ode $(arg world)"/>
+  <node if="$(arg gui)" name="gazebo_gui" pkg="sandbox_sim" type="run_gzclient.sh"
+        respawn="false" output="screen"/>
+  <node name="spawn_yoyo_sandbox" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model yoyo_sandbox -param robot_description -x $(arg x) -y $(arg y) -z 0.05 -Y $(arg yaw)"
+        output="screen"/>
+</launch>

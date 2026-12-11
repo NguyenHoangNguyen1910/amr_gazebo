@@ -1,0 +1,19 @@
+waypoints:
+- name: B
+  type: delivery
+  pose:
+    x: 1.9
+    "y": -1.94
+    theta: -2.705260340591211
+- name: C
+  type: delivery
+  pose:
+    x: 1.39
+    "y": -2.47
+    theta: 1.9896753472735356
+- name: A
+  type: delivery
+  pose:
+    x: 0.84
+    "y": -0.34
+    theta: -1.2042771838760873

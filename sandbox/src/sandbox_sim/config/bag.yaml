@@ -1,0 +1,5 @@
+topics: /scan,/imu,/mobile/odom,/joint_states,/camera/scan
+rate: 1.0
+loop: true
+tf_allow_frames: ""
+clock_hz: 100.0

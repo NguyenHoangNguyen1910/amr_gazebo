@@ -1,0 +1,4 @@
+yoyo_msgs/Form[] list
+---
+bool success
+string message

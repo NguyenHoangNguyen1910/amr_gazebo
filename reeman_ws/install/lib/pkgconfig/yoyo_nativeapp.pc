@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_nativeapp
+Description: Description of yoyo_nativeapp
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs yocs_msgs driver_msgs yoyo_msgs nav_msgs move_base_msgs ecl_build ecl_console ecl_mobile_robot ecl_converters sensor_msgs cartographer_ros_msgs ecl_devices ecl_geometry ecl_sigslots ecl_time ecl_command_line

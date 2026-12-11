@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_command_nav
+Description: Description of yoyo_command_nav
+Version: 0.0.1
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msg driver_msgs yoyo_msgs tf2_ros nav_msgs map_msgs visualization_msgs laser_line_extraction

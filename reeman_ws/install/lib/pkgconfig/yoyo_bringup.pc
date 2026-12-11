@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: yoyo_bringup
+Description: Description of yoyo_bringup
+Version: 1.2.6
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs sensor_msgs

@@ -1,0 +1,8 @@
+prefix=/home/reeman/reeman_ws/install
+
+Name: laser_land_mark
+Description: Description of laser_land_mark
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib 
+Requires: roscpp rospy std_msgs cartographer_ros_msgs visualization_msgs tf2 tf2_eigen tf2_ros

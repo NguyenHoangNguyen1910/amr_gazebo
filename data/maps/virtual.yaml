@@ -1,0 +1,29 @@
+waypoints:
+- pose:
+    point1:
+      x: 0.61
+      "y": 1.66
+    point2:
+      x: -1.16
+      "y": 1.01
+- pose:
+    point1:
+      x: 1.77
+      "y": -4.16
+    point2:
+      x: 2.8
+      "y": -3.65
+- pose:
+    point1:
+      x: 2.08
+      "y": 1.37
+    point2:
+      x: 1.12
+      "y": 0.92
+- pose:
+    point1:
+      x: 2.39
+      "y": -2.14
+    point2:
+      x: 2.9
+      "y": -3.01

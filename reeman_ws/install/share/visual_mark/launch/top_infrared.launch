@@ -1,0 +1,3 @@
+<launch>
+  <node name="visual_mark" pkg="visual_mark" type="visual_mark" output="screen"/>
+</launch>

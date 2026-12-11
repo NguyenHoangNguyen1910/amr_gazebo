@@ -1,0 +1,9 @@
+<launch>
+  <node pkg="sandbox_sim" type="bag_loop_replayer.py" name="sandbox_bag_replay" output="screen" required="true">
+    <param name="bag_file" value="$(arg bag_file)"/>
+    <param if="$(eval arg('bag_rate') != 'from-config')" name="rate" value="$(arg bag_rate)"/>
+    <param if="$(eval arg('bag_loop') != 'from-config')" name="loop" value="$(arg bag_loop)"/>
+    <param if="$(eval arg('bag_topics') != 'from-config')" name="topics" value="$(arg bag_topics)"/>
+    <param if="$(eval arg('bag_tf_allow_frames') != 'from-config')" name="tf_allow_frames" value="$(arg bag_tf_allow_frames)"/>
+  </node>
+</launch>
