@@ -1,6 +1,6 @@
 # AMR Sandbox
 
-Chạy các lệnh dưới đây từ thư mục gốc AMR trên Ubuntu 20.04 x86_64 đã cài Gazebo Classic và các thư viện cần thiết.
+Chạy từ thư mục gốc trên Ubuntu 20.04 x86_64 đã cài Gazebo Classic và các thư viện cần thiết, ưu tiên clone trong thư mục home của Ubuntu khi dùng WSL.
 
 Chọn một chế độ.
 
