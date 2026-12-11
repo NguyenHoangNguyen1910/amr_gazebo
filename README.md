@@ -11,5 +11,3 @@ bash sandbox/bringup.sh --headless  # Gazebo Classic
 ```
 
 Lệnh `--bag /đường/dẫn/file.bag` chọn bag riêng. Để dùng công cụ ROS ở terminal khác, chạy `source sandbox/setup.bash`.
-
-[Danh sách file và kết quả kiểm thử](sandbox/VALIDATION.md)
