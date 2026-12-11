@@ -15,7 +15,7 @@ Ba nguồn cùng đưa `/scan`, `/imu`, `/mobile/odom`, `/joint_states` và `/cl
 | Đường dẫn | Công việc |
 | --- | --- |
 | `bringup.sh`, `setup.bash` | Chọn mode, nạp runtime gốc và chạy với ROS master riêng |
-| `Makefile`, `.gitignore`, `dependencies/ubuntu20.04.txt` | Build, install, khai báo dependency và bỏ qua file phát sinh |
+| `Makefile`, `.gitignore` | Build, install và bỏ qua file phát sinh |
 | `VALIDATION.md` | Báo cáo kiểm thử |
 | `datasets/reeman_ref.bag` | Dataset hoàn chỉnh cho Bag |
 | `src/CMakeLists.txt`, `src/sandbox_sim/{CMakeLists.txt,package.xml,setup.py}` | Catkin workspace và package |

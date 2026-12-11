@@ -9,7 +9,7 @@ help:
 
 build install:
 	@bash -ec 'source ./setup.bash; \
-	  command -v cmake >/dev/null || { echo "Install cmake (see dependencies/ubuntu20.04.txt)" >&2; exit 1; }; \
+	  command -v cmake >/dev/null || { echo "Install cmake before building the sandbox." >&2; exit 1; }; \
 	  command -v catkin_make >/dev/null || { echo "Catkin runtime is unavailable" >&2; exit 1; }; \
 	  catkin_make --build "$$1/build" -DCATKIN_DEVEL_PREFIX="$$1/devel" \
 	    -DCMAKE_INSTALL_PREFIX="$$1/install" -DPYTHON_EXECUTABLE=/usr/bin/python3 \

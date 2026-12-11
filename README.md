@@ -1,12 +1,6 @@
 # AMR Sandbox
 
-Giải nén gói trên Ubuntu 20.04 x86_64 để giữ quyền thực thi và liên kết của runtime. Chạy từ thư mục gốc AMR.
-
-```bash
-sudo apt-get update
-xargs -a sandbox/dependencies/ubuntu20.04.txt sudo apt-get install --no-install-recommends
-make -C sandbox install
-```
+Chạy các lệnh dưới đây từ thư mục gốc AMR trên Ubuntu 20.04 x86_64 đã cài Gazebo Classic và các thư viện cần thiết.
 
 Chọn một chế độ.
 

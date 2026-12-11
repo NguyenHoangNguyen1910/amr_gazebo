@@ -6,7 +6,7 @@ AMR_ROOT=$(dirname -- "$SANDBOX_ROOT")
 
 if [[ ${1:-} != --amr-runtime ]]; then
     if ! command -v bwrap >/dev/null; then
-        echo "AMR sandbox requires bubblewrap. See dependencies/ubuntu20.04.txt." >&2
+        echo "AMR sandbox requires bubblewrap." >&2
         exit 1
     fi
     # The vendor runtime expects this path inside the mount namespace.
