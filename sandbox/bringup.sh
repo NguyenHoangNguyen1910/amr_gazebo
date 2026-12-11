@@ -90,6 +90,20 @@ mkdir -p -- "$LOG_PATH" "$ROS_HOME" || exit 1
 
 echo -e "\033[96m[SANDBOX] mode=$MODE gui=$GUI model=$YOYO_MODEL laser=$LASER_MODEL amr_root=$AMR_ROOT\033[0m"
 
-stdbuf -oL roslaunch sandbox_sim sandbox_bringup.launch \
+launch=(roslaunch)
+case "$(stat -f -c %T "$SANDBOX_ROOT")" in
+    v9fs|9p)
+        # WSL Windows drives can take longer to load the bundled Python runtime.
+        launch=(python3 -c '
+import roslaunch
+import roslaunch.launch
+
+roslaunch.launch._TIMEOUT_MASTER_START = 60.0
+roslaunch.main()
+')
+        ;;
+esac
+
+stdbuf -oL "${launch[@]}" sandbox_sim sandbox_bringup.launch \
     "amr_root:=$AMR_ROOT" "mode:=$MODE" "gui:=$GUI" "${EXTRA_ARGS[@]}" \
     2>&1 | tee "$LOG_PATH/sandbox-$(date +'%y-%m-%d-%H-%M-%S').log"
