@@ -18,8 +18,19 @@ if [[ ${1:-} != --amr-runtime ]]; then
             BWRAP_HOME_ARGS+=(--bind "$HOME" "$HOME")
         fi
     fi
+    RUNTIME_MOUNTS=()
+    if [[ ${1:-} == --bag && $(stat -f -c %T "$AMR_ROOT") =~ ^(v9fs|9p)$ ]]; then
+        source "$SANDBOX_ROOT/runtime_cache.bash"
+        if cached_runtime=$(sandbox_cached_runtime "$AMR_ROOT"); then
+            echo "[SANDBOX] Using Linux cache for ROS runtime."
+            for prefix in "${SANDBOX_RUNTIME_PREFIXES[@]}"; do
+                RUNTIME_MOUNTS+=(--ro-bind "$cached_runtime/$prefix" "$RUNTIME_ROOT/$prefix")
+            done
+        fi
+    fi
     exec bwrap --bind / / --dev-bind /dev /dev \
         "${BWRAP_HOME_ARGS[@]}" --ro-bind "$AMR_ROOT" "$RUNTIME_ROOT" \
+        "${RUNTIME_MOUNTS[@]}" \
         --bind "$SANDBOX_ROOT" "$RUNTIME_ROOT/sandbox" \
         --setenv HOME "$RUNTIME_ROOT" \
         --unsetenv BASH_ENV --chdir "$RUNTIME_ROOT" \
